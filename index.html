@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jim Fitzpatrick | Enterprise AI Enablement</title>
-<meta name="claude:search" content="Personal website of Jim Fitzpatrick, Senior Manager of Enterprise AI Enablement at Blood Cancer United. Covers career experience, how Claude and GPT are used together to plan, build and review software, and a selection of personal projects. Portfolio, profile, online resume.">
 <meta name="description" content="Jim Fitzpatrick leads enterprise AI enablement at Blood Cancer United and builds personal software projects with Claude and GPT.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Jim Fitzpatrick | Enterprise AI Enablement">
@@ -41,9 +40,9 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
 .nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
 .nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:0 24px;flex-wrap:wrap;min-height:64px}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:600;font-size:18px;color:var(--ink);text-decoration:none}
+.brand{display:flex;min-height:44px;align-items:center;gap:10px;font-family:var(--serif);font-weight:600;font-size:18px;color:var(--ink);text-decoration:none}
 .nav ul{display:flex;gap:26px}
-.nav li a{display:block;padding:12px 0;font-size:15px;color:var(--muted);text-decoration:none}
+.nav li a{display:block;white-space:nowrap;padding:12px 0;font-size:15px;color:var(--muted);text-decoration:none}
 .nav li a:hover{color:var(--accent)}
 
 .hero{display:grid;grid-template-columns:1fr 1.12fr;gap:56px;align-items:center;padding:72px 0 88px}
@@ -60,9 +59,9 @@ figure img{border:1px solid var(--ink);width:100%}
 figcaption{font-size:14px;color:var(--faint);margin-top:12px}
 
 section{padding:0 0 96px}
-.head{border-top:2px solid var(--ink);padding-top:22px;margin-bottom:44px;display:grid;grid-template-columns:1fr 1fr;gap:16px 56px;align-items:end}
+.head{border-top:2px solid var(--ink);padding-top:22px;margin-bottom:44px;display:grid;grid-template-columns:1fr 1fr;gap:16px 56px;align-items:start}
 .head h2{font-size:clamp(30px,3.6vw,44px)}
-.head p{color:var(--muted);max-width:56ch}
+.head p{color:var(--muted);max-width:56ch;padding-top:8px}
 
 .job{display:grid;grid-template-columns:220px 1fr;gap:12px 48px;padding:32px 0;border-top:1px solid var(--rule)}
 .job:first-of-type{border-top:0;padding-top:0}
@@ -73,6 +72,7 @@ section{padding:0 0 96px}
 .job p.org{color:var(--accent)}
 .job li{padding-left:22px;position:relative;margin-top:8px}
 .job li::before{content:"";position:absolute;left:0;top:.72em;width:10px;height:2px;background:var(--accent)}
+.job .path{margin-top:18px}
 .job b{color:var(--ink);font-weight:600}
 .nums{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--rule);background:var(--paper-2);margin:4px 0 22px}
 .nums div{padding:18px 20px;border-left:1px solid var(--rule);font-size:14px;line-height:1.4;color:var(--muted)}
@@ -100,12 +100,12 @@ section{padding:0 0 96px}
 .score small{grid-column:2;font-size:14px;color:var(--muted)}
 .key{font-size:14px;color:var(--faint)}
 
-.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
-.card{grid-column:span 2;border:1px solid var(--rule);background:var(--paper-2);padding:26px 26px 24px;display:flex;flex-direction:column}
-.card.wide{grid-column:span 3}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{border:1px solid var(--rule);background:var(--paper-2);padding:26px 26px 24px;display:flex;flex-direction:column}
 .card h3{font-size:23px;margin-bottom:10px}
 .card p{color:var(--muted);font-size:15.5px;margin-bottom:18px}
 .card .st{margin:auto 0 0;font-size:14px;color:var(--faint);border-top:1px solid var(--rule);padding-top:12px}
+.st a{display:inline-block;padding:12px 0;margin:-12px 0}
 .st b{color:var(--ink);font-weight:600}
 .pet{flex-direction:row;gap:24px;align-items:center}
 .pet>div{display:flex;flex-direction:column;align-self:stretch;flex:1}
@@ -128,12 +128,13 @@ footer a:focus-visible{outline-color:var(--paper)}
 @media (max-width:980px){
   .hero{grid-template-columns:1fr;gap:44px;padding:52px 0 72px}
   .head,.test,footer .wrap{grid-template-columns:1fr}
-  .card,.card.wide{grid-column:span 3}
   .job{grid-template-columns:1fr;gap:4px}
 }
 @media (max-width:720px){
   section{padding-bottom:72px}
-  .nav .wrap{padding-top:12px}
+  .nav .wrap{padding-top:4px}
+  .btn{padding:12px 18px}
+  .head p{padding-top:0}
   .nav ul{width:100%;justify-content:space-between;gap:12px}
   html{scroll-padding-top:110px}
   .steps{grid-template-columns:1fr}
@@ -143,11 +144,12 @@ footer a:focus-visible{outline-color:var(--paper)}
   .nums{grid-template-columns:1fr 1fr}
   .nums div:nth-child(3){border-left:0}
   .nums div:nth-child(n+3){border-top:1px solid var(--rule)}
-  .card,.card.wide{grid-column:1/-1}
+  .grid{grid-template-columns:1fr}
   .skills{grid-template-columns:1fr}
   .score div{grid-template-columns:96px 1fr}
 }
 @media (max-width:420px){.pet{flex-direction:column;align-items:flex-start}}
+@media (max-width:360px){.wrap{padding:0 16px}.nav ul{gap:6px}.nav li a{font-size:13.5px}}
 </style>
 </head>
 <body>
@@ -175,7 +177,8 @@ footer a:focus-visible{outline-color:var(--paper)}
     </div>
   </div>
   <figure>
-    <img src="assets/shopfloor.webp" width="1560" height="878" alt="Pixel-art workshop where small characters, each standing for a Claude or GPT model, work at a bench, a review table and a waiting area. A sign says one task needs Jim.">
+    <picture><source media="(max-width:560px)" srcset="assets/shopfloor-phone.webp" width="900" height="878">
+    <img src="assets/shopfloor.webp" width="1560" height="878" alt="Pixel-art workshop where small characters, each standing for a Claude or GPT model, work at a bench, a review table and a waiting area. A sign says one task needs Jim."></picture>
     <figcaption>Shopfloor, one of my projects. Each worker is a Claude or GPT model on a coding task, and the sign tells me when one needs me. Shown with sample data.</figcaption>
   </figure>
 </div>
@@ -198,7 +201,7 @@ footer a:focus-visible{outline-color:var(--paper)}
   </article>
 
   <article class="job">
-    <p class="when">Oct 2019 to Sep 2026<br>At Merck from 2011</p>
+    <p class="when">Oct 2019 to Sep 2026<br>Full time from 2016</p>
     <div>
       <h3>Associate Director, Power Platform and Personal Productivity Team Lead</h3>
       <p class="org">Merck</p>
@@ -213,19 +216,19 @@ footer a:focus-visible{outline-color:var(--paper)}
         <li>Built a GenAI tool that summarizes about 10 regulatory plans per monthly run and saves over an hour of review each time.</li>
         <li>Launched one front door for automation and AI requests, which handled 200+ requests across six departments.</li>
       </ul>
-      <p style="margin-top:18px">I started at Merck as a consultant with Taygan Point in 2011, then moved into analytics, quality metrics and product ownership before leading the team.</p>
+      <p class="path"><b>How I got there:</b> I started as a consultant to Merck with Taygan Point in 2011 and joined Merck full time in 2016. I worked in analytics, quality metrics and product ownership before leading the team.</p>
     </div>
   </article>
 </section>
 
 <section id="claude-gpt">
-  <div class="head"><h2>Two AI model families, checking each other's work</h2><p>This is how I run my personal projects. Claude and GPT make different mistakes, so I have each one review the other.</p></div>
+  <div class="head"><h2>Claude and GPT check each other's work</h2><p>The two make different mistakes, so on my personal projects each one reviews what the other wrote.</p></div>
   <ol class="steps">
     <li><h3>Plan</h3><p>One model writes the plan and the other looks for holes in it. I approve the plan before anything is built.</p>
       <dl><dt>Claude</dt><dd>Opus</dd><dt>GPT</dt><dd>Astra</dd></dl></li>
     <li><h3>Build</h3><p>Smaller, cheaper models write the code from a precise spec. A stronger one takes the hard debugging.</p>
       <dl><dt>Claude</dt><dd>Haiku</dd><dt>GPT</dt><dd>Luna, with Sol for debugging</dd></dl></li>
-    <li><h3>Review</h3><p>The final review goes to the family that did not write the code. A passing test suite is not enough on its own.</p>
+    <li><h3>Review</h3><p>The final review goes to whichever of the two did not write the code. A passing test suite is not enough on its own.</p>
       <dl><dt>Claude</dt><dd>Opus reviews GPT's code</dd><dt>GPT</dt><dd>Sol reviews Claude's code</dd></dl></li>
   </ol>
   <div class="test">
@@ -242,14 +245,14 @@ footer a:focus-visible{outline-color:var(--paper)}
 </section>
 
 <section id="projects">
-  <div class="head"><h2>Personal projects</h2><p>Built outside work with Claude and GPT. Most are still in progress, and each card says where it stands.</p></div>
+  <div class="head"><h2>Personal projects</h2><p>Built outside work with Claude and GPT. Each card says where the project stands. Most of the code is private.</p></div>
   <div class="grid">
-    <article class="card wide">
+    <article class="card">
       <h3>Overseer and Shopfloor</h3>
       <p>Overseer splits a project plan into tasks, hands them to Claude and GPT agents, and checks the results. Shopfloor, pictured at the top of this page, shows those agents at work as an animated workshop.</p>
       <p class="st"><b>Working.</b> Python, React, Canvas</p>
     </article>
-    <article class="card wide pet">
+    <article class="card pet">
       <img src="assets/ploppi.webp" width="359" height="420" alt="Ploppi, a smiling felt-style creature" loading="lazy">
       <div><h3>Ploppi</h3>
       <p>A phone pet whose mood follows the tasks you finish. Tell it about your day and it turns the conversation into a to-do list.</p>
@@ -267,13 +270,13 @@ footer a:focus-visible{outline-color:var(--paper)}
     </article>
     <article class="card">
       <h3>Cogsworth</h3>
-      <p>A calm daily planner for a non-technical Mac user. A local model reads the email and calendar, so nothing leaves the computer.</p>
-      <p class="st"><b>In progress.</b> Python, Ollama. <a href="https://github.com/jimfitzpatrick87/cogsworth-site">About page</a></p>
+      <p>A calm daily planner for a non-technical Mac user. A local model reads the email and calendar, so their contents stay on that computer.</p>
+      <p class="st"><b>In progress.</b> Python, Ollama. <a href="https://jimfitzpatrick87.github.io/cogsworth-site/">About Cogsworth</a></p>
     </article>
-    <article class="card" style="grid-column:1/-1">
+    <article class="card">
       <h3>Gridiron Ladder</h3>
-      <p>Adds promotion and relegation to a real 20-manager fantasy football league, on top of the app the league already plays in.</p>
-      <p class="st"><b>Pilot.</b> TypeScript, React, Cloudflare</p>
+      <p>Brings promotion and relegation to fantasy football. It is designed to sit on top of the app a league already plays in.</p>
+      <p class="st"><b>In progress.</b> TypeScript, React, Cloudflare</p>
     </article>
   </div>
 </section>
