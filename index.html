@@ -49,7 +49,7 @@ ul,ol {padding:0;list-style:none}
 .brand {gap:12px;font-size:21px;letter-spacing:-.02em}
 .brand svg {width:40px}
 nav ul {gap:clamp(18px,3vw,44px);font-size:16px}
-.hero,.head,.test,footer .wrap {display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}
+.hero,.head,.tally,footer .wrap {display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}
 .hero {padding:clamp(56px,6vw,92px) 0;grid-template-columns:45% 51%;gap:4%;position:relative}
 .hero:before {content:"";position:absolute;inset:0 -5vw 0 42%;background:radial-gradient(#47636b 1px,transparent 1.4px) 0 0/20px 20px;mask-image:linear-gradient(90deg,transparent,black 35%);z-index:-1}
 .role {font-size:clamp(21px,1.85vw,26px);font-weight:600;line-height:1.3;color:var(--gold);margin:26px 0 16px;max-width:35ch;text-wrap:balance}
@@ -96,12 +96,19 @@ dl {display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:16px;bord
 dt {color:var(--gold);font-weight:bold}
 .test {border-top:1px solid #52717a;padding-top:44px;margin-top:54px}
 .test h3,footer h2 {margin-bottom:16px}
-.score>div {display:grid;grid-template-columns:auto 1fr;align-items:center;margin-bottom:20px}
-.score span {grid-column:1/-1;grid-row:2;display:flex;gap:7px;margin-top:9px}
-.score i {flex:1;height:25px;border:2px solid var(--gold)}
-.f {background:var(--gold)}
-small {text-align:right}
-.key {font-size:15px}
+.tally {align-items:start;margin-bottom:32px}
+.tally h3 {font-size:clamp(28px,2.7vw,38px);margin:0}
+.again {margin-top:18px;padding:0 18px}
+.tickets {display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.tickets li {display:flex;flex-direction:column;padding:12px 12px 14px;background:#dfefed;color:#334e57;border-top:6px dotted var(--night);border-radius:0 0 6px 6px;font-size:15px;line-height:1.35}
+#claude-gpt .tickets b {color:var(--night)}
+.tickets em {margin-top:auto;align-self:flex-start;padding:4px 8px;border:2px solid var(--sea);border-radius:4px;color:#005855;font:700 14px/1.15 Archivo,Arial,sans-serif;rotate:-3deg}
+.tickets span {margin-bottom:10px}
+.tickets li:nth-child(3n) em {rotate:2deg}
+.tickets li:nth-child(4n) em {rotate:-1.5deg}
+.tickets .up {background:var(--gold);color:var(--night)}
+.tickets .up em {border:2px dashed var(--night);color:var(--night)}
+.tickets .blank {opacity:0}
 .grid {grid-template-columns:1fr 1fr;gap:0 44px}
 .card,.pet div {display:flex;flex-direction:column}
 .card {padding:32px 0;border-bottom:1px solid var(--line)}
@@ -118,7 +125,7 @@ small {text-align:right}
 footer ul {border-top:1px solid #52717a}
 footer a {width:100%;min-height:60px;border-bottom:1px solid #52717a;color:var(--gold);font-weight:600}
 @media(max-width:960px) {
-  .hero,.head,.test,footer .wrap,.steps,.skills {grid-template-columns:1fr;gap:32px}
+  .hero,.head,.tally,footer .wrap,.steps,.skills {grid-template-columns:1fr;gap:32px}
   .hero {max-width:700px;margin:auto}
   .hero:before {inset:45% 0 0}
   h1 {font-size:min(14vw,100px)}
@@ -132,6 +139,8 @@ footer a {width:100%;min-height:60px;border-bottom:1px solid #52717a;color:var(-
   .pet img {width:114px;align-self:start}
   .pet div {flex:1}
   .grid {column-gap:20px}
+  .tally {gap:16px}
+  .tickets {grid-template-columns:repeat(4,1fr)}
 }
 @media(max-width:720px) {
   .nav .wrap {min-height:56px;gap:clamp(8px,4vw,40px)}
@@ -153,8 +162,9 @@ footer a {width:100%;min-height:60px;border-bottom:1px solid #52717a;color:var(-
   .nums b {font-size:30px}
   .grid {grid-template-columns:1fr}
   .card:nth-child(-n+2) {padding:22px;margin-bottom:16px}
-  .score small {font-size:13px}
-  .score>div {column-gap:6px}
+  .tickets {grid-template-columns:repeat(3,1fr);gap:7px}
+  .tickets li {padding:8px 8px 10px;font-size:14px}
+  .tickets em {padding:3px 6px;font-size:13px}
   footer a {overflow-wrap:anywhere}
 }
 @media(max-width:360px) {.wrap {width:94%} .nav .wrap {gap:2px} .brand svg {width:30px} nav ul {letter-spacing:-.02em}}
@@ -181,10 +191,6 @@ footer a {width:100%;min-height:60px;border-bottom:1px solid #52717a;color:var(-
   .steps:not(.seen).armed:before {transform:scaleX(0)}
   .btn,.card {transition:background .2s,color .2s}
   .steps.seen:before {animation:trace 1s ease-out}
-  .seen .f {animation:trace .4s ease-out backwards;transform-origin:left}
-  .seen .f:nth-child(2) {animation-delay:.1s}
-  .seen .f:nth-child(3) {animation-delay:.2s}
-  .seen .f:nth-child(4) {animation-delay:.3s}
   @media(max-width:960px) {.steps.seen:before {animation-name:descend} .steps:not(.seen).armed:before {transform:scaleY(0)}}
   @media(max-width:560px) {.scene.live:after {background-image:url(assets/shopfloor-phone-frames.webp)}}
 }
@@ -218,7 +224,7 @@ footer a {width:100%;min-height:60px;border-bottom:1px solid #52717a;color:var(-
     </div>
   </div>
   <figure>
-    <figcaption><b>Shopfloor</b> <span>Sample data</span> <button type="button" class="motion" hidden>Pause</button></figcaption>
+    <figcaption><b>Shopfloor</b> <span>Sample data</span> <button type="button" class="motion scene-toggle" hidden>Pause</button></figcaption>
     <div class="scene"><picture><source media="(max-width:560px)" srcset="assets/shopfloor-phone.webp" width="900" height="878">
     <img src="assets/shopfloor.webp" width="1560" height="878" alt="Pixel-art workshop where small characters, each standing for a Claude or GPT model, work at a bench, a review table and a waiting area. A sign says one task needs Jim."></picture></div>
     <p>One of my projects. Each worker is a Claude or GPT model on a coding task, and the sign tells me when one needs me.</p>
@@ -274,15 +280,36 @@ footer a {width:100%;min-height:60px;border-bottom:1px solid #52717a;color:var(-
       <dl><dt>Claude</dt><dd>Opus reviews GPT's code</dd><dt>GPT</dt><dd>Sol reviews Claude's code</dd></dl></li>
   </ol>
   <div class="test">
-    <div>
-      <h3>I test this instead of guessing</h3>
-      <p>In December 2026 I replayed six finished coding tasks with the two smaller models. Both completed all six with no more than one correction each. It was a small test, with one run per task, and it changed which model I use by default.</p>
+    <div class="tally">
+      <h3>Small models finished 20 of 21 jobs</h3>
+      <div>
+        <p>Yeti Lanes is a holiday bowling game I built for the browser. I gave 21 of its coding jobs to the two smallest models I use, with Claude Sonnet checking each one. They finished 20, and 18 of those needed no more than one fix. One was handed up to a bigger model. The harder jobs, like the drawings and the page itself, went to bigger models from the start.</p>
+        <button type="button" class="motion again" hidden>Stamp them again</button>
+      </div>
     </div>
-    <div class="score">
-      <div><b>Claude Haiku</b><span aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></span><small>4 of 6 right first time</small></div>
-      <div><b>GPT Luna</b><span aria-hidden="true"><i class="f"></i><i></i><i></i><i></i><i></i><i></i></span><small>1 of 6 right first time</small></div>
-      <p class="key">Filled: accepted first time. Outlined: accepted after one correction.</p>
-    </div>
+    <ul class="tickets">
+      <li><b>Ten-pin scoring</b><span>Luna</span><em>One fix</em></li>
+      <li><b>Penguin physics</b><span>Luna</span><em>First try</em></li>
+      <li><b>Flicks and camera</b><span>Luna</span><em>One fix</em></li>
+      <li><b>Game flow</b><span>Luna</span><em>Two fixes</em></li>
+      <li><b>Penguin lines</b><span>Luna</span><em>One fix</em></li>
+      <li><b>Sound effects</b><span>Luna</span><em>First try</em></li>
+      <li><b>Throw steps</b><span>Luna</span><em>First try</em></li>
+      <li><b>Curve balls</b><span>Luna</span><em>One fix</em></li>
+      <li><b>Carols</b><span>Luna</span><em>First try</em></li>
+      <li><b>Grunts and squawks</b><span>Luna</span><em>One fix</em></li>
+      <li class="up"><b>Scene timing</b><span>Luna</span><em>Handed up</em></li>
+      <li><b>Result words</b><span>Luna</span><em>One fix</em></li>
+      <li><b>New lanes</b><span>Luna</span><em>One fix</em></li>
+      <li><b>Saving scores</b><span>Luna</span><em>One fix</em></li>
+      <li><b>Obstacles</b><span>Luna</span><em>First try</em></li>
+      <li><b>Aim line</b><span>Luna</span><em>Caught a plan error</em></li>
+      <li><b>Obstacle sounds</b><span>Luna</span><em>One fix</em></li>
+      <li><b>Score boards</b><span>Haiku</span><em>First try</em></li>
+      <li><b>Test server</b><span>Haiku</span><em>First try</em></li>
+      <li><b>Party scenes</b><span>Haiku</span><em>First try</em></li>
+      <li><b>Prize unlocks</b><span>Haiku</span><em>First try</em></li>
+    </ul>
   </div>
 </section>
 
@@ -371,10 +398,49 @@ if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches && 'Int
     observer.observe(el);
   });
   watch('section .head, .job, .test, .card, .skills > div', 'wait');
-  watch('.steps, .score, .nums', 'armed');
+  watch('.steps, .nums', 'armed');
+
+  // Stamps land one at a time, once each ticket has been scrolled into view.
+  const stamps = [...document.querySelectorAll('.tickets em')];
+  const queue = [];
+  let timer = 0;
+  const stampNext = () => {
+    const stamp = queue.shift();
+    timer = stamp ? setTimeout(stampNext, 190) : 0;
+    if (!stamp) return;
+    stamp.classList.remove('blank');
+    stamp.animate([{transform: 'scale(2.1)', opacity: 0}, {transform: 'scale(2)', opacity: 1, offset: .25},
+      {transform: 'scale(.92)', opacity: 1, offset: .75}, {transform: 'none'}], {duration: 480, easing: 'ease-in'});
+  };
+  const ticketObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const stamp = entry.target.querySelector('em');
+      if (entry.isIntersecting) queue.push(stamp);
+      // Already scrolled past: show the stamp without the animation.
+      else if (entry.boundingClientRect.top < 0) stamp.classList.remove('blank');
+      else continue;
+      ticketObserver.unobserve(entry.target);
+    }
+    if (!timer && queue.length) stampNext();
+  }, {threshold: [0, .9], rootMargin: '0px 0px -12% 0px'});
+  const armStamps = () => {
+    clearTimeout(timer);
+    timer = 0;
+    queue.length = 0;
+    ticketObserver.disconnect();
+    stamps.forEach(stamp => {
+      stamp.getAnimations().forEach(animation => animation.cancel());
+      stamp.classList.add('blank');
+      ticketObserver.observe(stamp.parentElement);
+    });
+  };
+  const again = document.querySelector('.again');
+  again.hidden = false;
+  again.addEventListener('click', armStamps);
+  armStamps();
 
   const scene = document.querySelector('.scene');
-  const button = document.querySelector('.motion');
+  const button = document.querySelector('.scene-toggle');
   scene.classList.add('live');
   button.hidden = false;
   button.addEventListener('click', () => {
